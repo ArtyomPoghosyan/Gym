@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:workout/presentation/bloc/gym/exercise/current_exercise_bloc.dart';
@@ -22,7 +24,6 @@ class _CurrentExerciseState extends State<CurrentExercise> {
           .read<CurrentExerciseBloc>()
           .add(CurrentExerciseEventBloc(exerciseId: widget.exerciseId));
     });
-
     super.initState();
   }
 
@@ -172,7 +173,9 @@ class _CurrentExerciseState extends State<CurrentExercise> {
               //     ],
               //   ),
               // );
-              return CurrentItem(item: resp,);
+              return CurrentItem(
+                item: resp,
+              );
             } else if (state is CurrentExerciseFailedState) {
               print(state.err);
               return Text(state.err);

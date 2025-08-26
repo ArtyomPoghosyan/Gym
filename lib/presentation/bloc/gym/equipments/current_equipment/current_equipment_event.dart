@@ -14,3 +14,14 @@ class CurrenEquimentEventBloc extends CurrentEquipmentEvent {
   @override
   List<Object> get props => [name];
 }
+
+class LoadMorePage extends CurrentEquipmentEvent {
+  late String nextUrl;
+
+  LoadMorePage({required this.nextUrl}){
+    print("mtav");
+  }
+
+  @override
+  List<Object> get props => [nextUrl];
+}

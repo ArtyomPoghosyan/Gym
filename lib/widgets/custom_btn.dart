@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class CustomBtn extends StatefulWidget {
   final String btnText;
-  final VoidCallback handleBtn;
+  final VoidCallback? handleBtn;
   const CustomBtn({super.key, required this.btnText, required this.handleBtn});
 
   @override

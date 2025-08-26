@@ -5,7 +5,8 @@ import 'package:workout/configs/arr/arr.dart';
 import '../../../../services/hive_helper/hive.dart';
 
 class BodyParts extends StatefulWidget {
-  const BodyParts({super.key});
+ final ValueChanged<bool> onFilledChanged;
+   BodyParts({super.key, required this.onFilledChanged,});
 
   @override
   State<BodyParts> createState() => _BodyPartsState();
@@ -16,8 +17,10 @@ class _BodyPartsState extends State<BodyParts> {
   List selectedCards = [];
   bool isSelectedAll = false;
 
+
   void handleAllSelected() {
     setState(() {
+
       if (isSelectedAll) {
         isSelectedAll = false;
         selectedCards = [];
@@ -28,7 +31,7 @@ class _BodyPartsState extends State<BodyParts> {
         });
       }
       HiveHelper.gymBox.put("focus", selectedCards);
-      print(Hive.box("gym").keys.toList());
+      widget.onFilledChanged(selectedCards.isNotEmpty);
 
     });
   }
@@ -79,7 +82,7 @@ class _BodyPartsState extends State<BodyParts> {
                         onTap: handleAllSelected,
                         child:  Text(
                           "Select All",
-                          style: TextStyle(color:isSelectedAll? Colors.red:Colors.white, fontSize: 18),
+                          style: TextStyle(color:isSelectedAll? Colors.green:Colors.white, fontSize: 18),
                         ),
                       )
                     ],
@@ -103,6 +106,7 @@ class _BodyPartsState extends State<BodyParts> {
                         return GestureDetector(
                           onTap: () {
                             setState(() {
+                              widget.onFilledChanged(selectedCards.isNotEmpty);
                               if (selectedCards.contains(body['title'])) {
                                 selectedCards.remove(body['title']);
                               } else {
@@ -118,7 +122,7 @@ class _BodyPartsState extends State<BodyParts> {
                                     border: Border.all(
                                         color: selectedCards
                                                 .contains(body['title'])
-                                            ? Colors.red
+                                            ? Colors.green
                                             : Colors.transparent,
                                         width: 2)),
                                 height: 50,
@@ -133,7 +137,7 @@ class _BodyPartsState extends State<BodyParts> {
                                 style: TextStyle(
                                     fontSize: 14,
                                     color: selectedCards.contains(body['title'])
-                                        ? Colors.red
+                                        ? Colors.green
                                         : Colors.white),
                               ),
                             ],

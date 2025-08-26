@@ -20,7 +20,7 @@ class _InitialScreenState extends State<InitialScreen> {
       description: welcome_text,
       extraWidget: null,
       navigationWidget: GenderSelectorScreen(),
-      btnText: start,
+      btnText: start, isFilled: true,
     );
   }
 }

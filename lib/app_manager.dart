@@ -71,12 +71,12 @@ class AppManager extends StatelessWidget {
             useMaterial3: true,
           ),
           // home:  InitialScreen(),
-          // home:  UserInfo(),
+          // home:  FocusScreen(),
           // home:EquipmentScreen(),
-          home:  NameScreen(),
-          // home:  BodyPartsScreen(),
+          // home:  NameScreen(),
+          home:  BodyPartsScreen(),
         ),
       ),
     );
   }
-}`
+}

@@ -47,6 +47,6 @@ class _WeightScreenState extends State<WeightScreen>
             darkThemeColor: darkThemeColor,
             lightThemeColor: lightThemeColor,
             setWeightUnit: setWeightUnit),
-        navigationWidget: AgeScreen(), btnText: continueStr,);
+        navigationWidget: AgeScreen(), btnText: continueStr, isFilled: true,);
   }
 }

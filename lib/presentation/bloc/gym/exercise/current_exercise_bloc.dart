@@ -15,16 +15,12 @@ class CurrentExerciseBloc
   CurrentExerciseBloc(this.exerciseImpl) : super(CurrentExerciseInitial()) {
     on<CurrentExerciseEvent>((event, emit) async {
       emit(CurrentExerciseLoadingState());
-
       try {
-        print(event);
-        final resp = await exerciseImpl.fetchCurrentExercise((event as CurrentExerciseEventBloc).exerciseId);
-        print(resp);
+        final resp = await exerciseImpl.fetchCurrentExercise(
+            (event as CurrentExerciseEventBloc).exerciseId);
         emit(CurrentExerciseSuccessState(currentExerciseEntity: resp));
-      }catch (e, stack) {
-        print("Error fetching data: $e");
-        print("Stack trace: $stack");
-        emit(CurrentExerciseFailedState( err: e.toString()));
+      } catch (e) {
+        emit(CurrentExerciseFailedState(err: e.toString()));
       }
     });
   }

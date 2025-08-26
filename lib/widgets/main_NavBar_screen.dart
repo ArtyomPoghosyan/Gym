@@ -21,7 +21,8 @@ class MainNavbarScreen extends StatelessWidget {
       appBar: hasAppBAr
           ? AppBar(
               automaticallyImplyLeading: true,
-        title: Center(child: Text(UserSession().username??"Sportsmen jan")),
+              centerTitle: true,
+              title: Text(UserSession().username ?? "Sportsmen"),
             )
           : null,
       body: child,

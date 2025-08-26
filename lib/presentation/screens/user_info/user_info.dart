@@ -23,7 +23,7 @@ class UserInfo extends StatelessWidget {
       // isFinish: true,
       navigationWidget: BodyPartsScreen(),
       btnText: finishStr,
-      mainImage: "assets/images/height_men.jpg",
+      mainImage: "assets/images/height_men.jpg", isFilled: true,
     );
   }
 }

@@ -46,7 +46,7 @@ class _HeightScreenState extends State<HeightScreen>
             isDarkTheme: isDarkTheme,
             setRange: setRange),
 
-        navigationWidget: const WeightScreen(), btnText: continueStr,);
+        navigationWidget: const WeightScreen(), btnText: continueStr, isFilled: true,);
     // return Scaffold(
     //     backgroundColor: isDarkTheme ? darkThemeColor : lightThemeColor,
     //     body: DefaultTabController(

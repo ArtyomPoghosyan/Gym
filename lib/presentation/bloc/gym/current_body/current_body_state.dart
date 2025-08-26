@@ -10,6 +10,7 @@ final class CurrentBodyInitial extends CurrentBodyState {}
 
 final class CurrentBodyLoadingState extends CurrentBodyState {}
 
+
 final class CurrentBodySuccessState extends CurrentBodyState {
   late CurrentBodyEntities currentBodyData ;
 

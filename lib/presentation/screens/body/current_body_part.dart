@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:workout/presentation/screens/current_exercise/current_exercise.dart';
@@ -17,12 +19,57 @@ class CurrentBodyPart extends StatefulWidget {
 }
 
 class _CurrentBodyPartState extends State<CurrentBodyPart> {
+  late ScrollController _scrollController;
+  Timer? _debounce;
   @override
   void initState() {
+    super.initState();
+    _scrollController = ScrollController()..addListener(_onScroll);
     context
         .read<CurrentBodyBloc>()
         .add(CurrentBodyEventBloc(name: widget.name));
-    super.initState();
+  }
+
+  void _onScroll() {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+
+    _debounce = Timer(const Duration(milliseconds: 10), () {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 200) {
+        final state = context.read<CurrentBodyBloc>().state;
+        if (state is CurrentBodySuccessState &&
+            state.currentBodyData.metadata.nextPage != null) {
+          final nextPage = state.currentBodyData.metadata.nextPage!;
+
+          context
+              .read<CurrentBodyBloc>()
+              .add(LoadMoreCurrentBodyEvent(nextPageUrl: nextPage));
+        }
+      }
+    });
+  }
+
+  // void _onScroll()  {
+  //
+  //   if (_scrollController.position.pixels >=
+  //       _scrollController.position.maxScrollExtent - 200) {
+  //     final state = context.read<CurrentBodyBloc>().state;
+  //     if (state is CurrentBodySuccessState &&
+  //         state.currentBodyData.metadata.nextPage != null) {
+  //       // if (_isLoading) {
+  //         final nextPage = state.currentBodyData.metadata.nextPage!;
+  //         context.read<CurrentBodyBloc>().add(
+  //               LoadMoreCurrentBodyEvent(nextPageUrl: nextPage),
+  //             );
+  //
+  //     }
+  //   }
+  // }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -32,15 +79,15 @@ class _CurrentBodyPartState extends State<CurrentBodyPart> {
       showButtonNavBar: true,
       child: Scaffold(
         backgroundColor: Colors.white,
-
         body: BlocBuilder<CurrentBodyBloc, CurrentBodyState>(
             builder: (context, state) {
           if (state is CurrentBodySuccessState) {
             final resp = state.currentBodyData.data;
-            print(resp);
             return ListView.builder(
+                controller: _scrollController,
                 itemCount: resp.length,
                 itemBuilder: (context, index) {
+                  final response = resp[index];
                   return GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -49,7 +96,7 @@ class _CurrentBodyPartState extends State<CurrentBodyPart> {
                           builder: (context) => BlocProvider(
                             create: (_) => CurrentExerciseBloc(ExerciseImpl()),
                             child: CurrentExercise(
-                                exerciseId: resp[index].exerciseId),
+                                exerciseId: response.exerciseId),
                           ),
                         ),
                       );
@@ -58,6 +105,20 @@ class _CurrentBodyPartState extends State<CurrentBodyPart> {
                       padding: const EdgeInsets.all(8.0),
                       child: Container(
                         decoration: BoxDecoration(
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Colors.grey,
+                                offset: Offset.zero,
+                                blurRadius: 10,
+                                spreadRadius: 2.0,
+                              ),
+                              BoxShadow(
+                                color: Colors.white,
+                                offset: Offset.zero,
+                                blurRadius: 0.0,
+                                spreadRadius: 0.0,
+                              ),
+                            ],
                             border: Border.all(color: Colors.grey, width: 1),
                             borderRadius: BorderRadius.circular(8)),
                         child: Row(
@@ -66,7 +127,7 @@ class _CurrentBodyPartState extends State<CurrentBodyPart> {
                                 height: 120,
                                 child: Image.network(
                                   fit: BoxFit.cover,
-                                  'https://corsproxy.io/?${resp[index].gifUrl}',
+                                  'https://corsproxy.io/?${response.gifUrl}',
                                 )),
                             const SizedBox(
                               width: 10,
@@ -79,20 +140,19 @@ class _CurrentBodyPartState extends State<CurrentBodyPart> {
                                         fontWeight: FontWeight.bold,
                                         fontSize: 18)),
                                 Text(
-                                  resp[index].name,
+                                  response.name,
                                   style: const TextStyle(fontSize: 12),
                                 ),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Text("Target: ",
+                                    const Text("Targetasd: ",
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold,
                                             fontSize: 18)),
-                                    ...List.generate(
-                                        resp[index].targetMuscles.length, (i) {
-                                      return Text(resp[index].targetMuscles[i]);
-                                    }),
+                                    ...response.targetMuscles.map(
+                                      (item) => Text(item),
+                                    ),
                                   ],
                                 ),
                                 Column(
@@ -102,10 +162,8 @@ class _CurrentBodyPartState extends State<CurrentBodyPart> {
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold,
                                             fontSize: 18)),
-                                    ...List.generate(
-                                        resp[index].equipments.length, (i) {
-                                      return Text(resp[index].equipments[i]);
-                                    })
+                                    ...response.equipments
+                                        .map((item) => Text(item))
                                   ],
                                 )
                               ],

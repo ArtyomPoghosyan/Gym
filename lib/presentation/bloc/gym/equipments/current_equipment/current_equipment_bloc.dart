@@ -14,14 +14,33 @@ class CurrentEquipmentBloc
 
   CurrentEquipmentBloc(this.currentEquipment)
       : super(CurrentEquipmentInitial()) {
-    on<CurrentEquipmentEvent>((event, emit) async {
+    on<CurrenEquimentEventBloc>((event, emit) async {
       emit(CurrentEquipmentLoadingState());
       try {
         final resp = await currentEquipment
-            .fetchCurrentEquipments((event as CurrenEquimentEventBloc).name);
+            .fetchCurrentEquipments(event.name);
         emit(CurrentEquipmentSuccessState(currentEquipment: resp));
       } catch (e) {
         emit(CurrentEquipmentFailedState(currentEquipmentError: e.toString()));
+      }
+    });
+    on<LoadMorePage>((event, emit) async {
+      if (state is CurrentEquipmentSuccessState) {
+        final currentState = state as CurrentEquipmentSuccessState;
+        try {
+          final resp =
+              await currentEquipment.fetchEquipmentNextPage(event.nextUrl);
+          final updatedList = List.of(currentState.currentEquipment.data)
+            ..addAll(resp.data);
+          final mergedList = currentState.currentEquipment.copyWith(
+            data: updatedList,
+            metadata: resp.metadata,
+          );
+          emit(CurrentEquipmentSuccessState(currentEquipment: mergedList));
+        } catch (e) {
+          emit(
+              CurrentEquipmentFailedState(currentEquipmentError: e.toString()));
+        }
       }
     });
   }

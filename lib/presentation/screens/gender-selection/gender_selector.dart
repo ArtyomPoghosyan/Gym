@@ -15,6 +15,7 @@ class GenderSelectorScreen extends StatefulWidget {
 }
 
 class _GenderSelectorState extends State<GenderSelectorScreen> {
+  late bool isFilled= false;
   final List<Map<String, dynamic>> listOfSelectingImages = [
     {"title": "men", "images": "assets/images/men.webp", "hasBorder": false},
     {"title": "girl", "images": "assets/images/girl.jpg", "hasBorder": false},
@@ -23,6 +24,12 @@ class _GenderSelectorState extends State<GenderSelectorScreen> {
   void handleOnSelectedGender(String title) {
     HiveHelper.gymBox.put("geneder", title);
     print(HiveHelper.gymBox.values);
+    if(title.isNotEmpty){
+      isFilled= true;
+    }
+    else {
+      isFilled= false;
+    }
   }
 
   void toggleImages(index) {
@@ -49,7 +56,7 @@ class _GenderSelectorState extends State<GenderSelectorScreen> {
           listOfSelectingImages: listOfSelectingImages,
           toggleImages: toggleImages,
           onSelectedGender: handleOnSelectedGender),
-      navigationWidget: HeightScreen(), btnText: continueStr,
+      navigationWidget: HeightScreen(), btnText: continueStr, isFilled: isFilled,
     );
   }
 }

@@ -17,8 +17,9 @@ class EquipmentScreen extends StatefulWidget {
 class _EquipmentScreenState extends State<EquipmentScreen> {
   @override
   void initState() {
-    context.read<EquipmentsBloc>().add(EquipmentsEventBloc());
     super.initState();
+    context.read<EquipmentsBloc>().add(EquipmentsEventBloc());
+
   }
 
   @override

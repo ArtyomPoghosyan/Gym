@@ -14,3 +14,14 @@ class CurrentBodyEventBloc extends CurrentBodyEvent {
   @override
   List<Object> get props => [name];
 }
+
+final class LoadMoreCurrentBodyEvent extends CurrentBodyEvent {
+  final String nextPageUrl;
+  LoadMoreCurrentBodyEvent({required this.nextPageUrl}){
+    print('$nextPageUrl 88888');
+  }
+
+  @override
+  List<Object> get props => [nextPageUrl];
+}
+

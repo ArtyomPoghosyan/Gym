@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:workout/common/utils.dart';
 
 import '../domain/entities/equipments/current_equipment/equipment_data.dart';
 
@@ -39,153 +40,195 @@ class _CurrentItemState extends State<CurrentItem> {
                     fit: BoxFit.contain,
                   ),
                   const SizedBox(height: 8),
-                  Text(item.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  Center(
+                    child: Text(capitalize(item.name),
+                        style: const TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
+                  ),
                   const SizedBox(height: 8),
-                  Text("Target Muscles: ${item.targetMuscles.join(', ')}"),
-                  Text("Body Parts: ${item.bodyParts.join(', ')}"),
-                  Text("Equipments: ${item.equipments.join(', ')}"),
-                  Text("Secondary Muscles: ${item.secondaryMuscles.join(', ')}"),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("Target Muscles:",
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 18)),
+                        ...item.targetMuscles.map((item) => Text(item))
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("Body Parts:",
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 18)),
+                        ...item.bodyParts.map((item) => Text(item))
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("Equipments:",
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 18)),
+                        ...item.equipments.map((item) => Text(item))
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("Secondary Muscles:",
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 18)),
+                        ...item.secondaryMuscles.map((item) => Text(item))
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 8),
-                  const Text("Instructions:", style: TextStyle(fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 6),
-                  ...item.instructions.map((instruction) => Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Text("• $instruction"),
-                  )),
+                  Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 6),
+                          const Text("Instructions:",
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 18)),
+                          ...item.instructions.map(
+                            (instruction) => Text("• $instruction"),
+                          ),
+                        ],
+                      )),
                 ],
               ),
             );
           }).toList(),
         ),
       );
-    }
-    else{
+    } else {
       return SingleChildScrollView(
-        child: Column(
-          children: [
-            Center(
-              child: SizedBox(
-                height: 200,
-                width: 200,
-                child: Image.network(
-                  'https://corsproxy.io/?${widget.item.gifUrl}',
-                ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Center(
+            child: SizedBox(
+              height: 200,
+              width: 200,
+              child: Image.network(
+                'https://corsproxy.io/?${widget.item.gifUrl}',
               ),
             ),
-            Text(widget.item.name,
+          ),
+          const SizedBox(
+            height: 8,
+          ),
+          Center(
+            child: Text(capitalize(widget.item.name),
                 style:
-                const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-            const SizedBox(
-              height: 30,
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+          ),
+          const SizedBox(
+            height: 8,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text("Target Muscles :",
+                    style:
+                        TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                const SizedBox(
+                  height: 3,
+                ),
+                ...widget.item.targetMuscles.map(
+                  (item) => Text(item),
+                )
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "TargetMuscles: ",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 18),
-                        ),
-                        ...List.generate(widget.item.targetMuscles.length,
-                                (index) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(widget.item.targetMuscles[index]),
-                                    ],
-                                  ),
-                                ],
-                              );
-                            })
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "Body part: ",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 18),
-                        ),
-                        ...List.generate(widget.item.bodyParts.length, (index) {
-                          return Row(
-                            children: [
-                              Text(widget.item.bodyParts[index]),
-                            ],
-                          );
-                        }),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "Equipments: ",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 18),
-                        ),
-                        ...List.generate(widget.item.equipments.length, (index) {
-                          return Text(widget.item.equipments[index]);
-                        }),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Secondary Muscles: "),
-                          ...List.generate(widget.item.secondaryMuscles.length,
-                                  (index) {
-                                return Text(widget.item.secondaryMuscles[index]);
-                              }),
-                        ]),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "Instructions:",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 18),
-                        ),
-                        const SizedBox(height: 10),
-                        ...List.generate(widget.item.instructions.length,
-                                (index) {
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 6),
-                                child: Text(
-                                    "• ${widget.item.instructions[index]}"),
-                              );
-                            }),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  "Body part : ",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const SizedBox(
+                  height: 3,
+                ),
+                ...widget.item.bodyParts.map(
+                  (item) => Text(item),
+                )
+              ],
             ),
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  "Equipments : ",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const SizedBox(
+                  height: 3,
+                ),
+                ...widget.item.equipments.map(
+                  (item) => Text(item),
+                )
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  "Secondary Muscles : ",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const SizedBox(
+                  height: 3,
+                ),
+                ...widget.item.secondaryMuscles.map(
+                  (item) => Text(item),
+                )
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  "Instructions : ",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const SizedBox(
+                  height: 3,
+                ),
+                ...widget.item.instructions.map(
+                  (item) => Text(item),
+                )
+              ],
+            ),
+          ),
+        ]),
       );
     }
-
   }
 }

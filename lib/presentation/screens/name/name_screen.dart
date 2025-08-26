@@ -16,15 +16,21 @@ class NameScreen extends StatefulWidget {
 }
 
 class _NameScreenState extends State<NameScreen> {
+  late bool isFilled=false;
+  handleIsFilled(bool val){
+    setState(() {
+      isFilled=true;
+    });
+  }
   @override
   Widget build(BuildContext context) {
-    return const Welcome(mainImage: "assets/images/height_men.jpg",
+    return  Welcome(mainImage: "assets/images/height_men.jpg",
       image: "assets/images/gender.png",
       title: "What equipments do you have?",
-      extraWidget: NameWidget(),
+      extraWidget: NameWidget(onFilledChanged: handleIsFilled),
       // isFinish: true,
       navigationWidget: UserInfo(),
-      btnText: finishStr,
+      btnText: finishStr, isFilled:isFilled,
     );
   }
 }

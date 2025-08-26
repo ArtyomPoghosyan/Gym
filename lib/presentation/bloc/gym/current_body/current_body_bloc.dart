@@ -12,16 +12,31 @@ class CurrentBodyBloc extends Bloc<CurrentBodyEvent, CurrentBodyState> {
   final ICurrentbodypart currentbodypart;
 
   CurrentBodyBloc(this.currentbodypart) : super(CurrentBodyInitial()) {
-    on<CurrentBodyEvent>((event, emit) async {
+    on<CurrentBodyEventBloc>((event, emit) async {
       emit(CurrentBodyLoadingState());
       try {
-        final resp = await currentbodypart.fetchCurrentBodyPart((event as CurrentBodyEventBloc).name);
-        print('$resp kkkkkkkkkkkk');
+        final resp = await currentbodypart.fetchCurrentBodyPart(event.name, 1);
         emit(CurrentBodySuccessState(currentBodyData: resp));
-      } catch (e, stack) {
-        print("Error fetching data: $e");
-        print("Stack trace: $stack");
+      } catch (e) {
         emit(CurrentBodyFailedState(currentBodyError: e.toString()));
+      }
+    });
+
+    on<LoadMoreCurrentBodyEvent>((event, emit) async {
+      if (state is CurrentBodySuccessState) {
+        final currentState = state as CurrentBodySuccessState;
+       try{
+         final resp = await currentbodypart.fetchNextPage(event.nextPageUrl);
+         final updateList = List.of(currentState.currentBodyData.data)..addAll(resp.data);
+         final updatedData = currentState.currentBodyData.copyWith(
+           data: updateList,
+           metadata: resp.metadata
+         );
+         emit(CurrentBodySuccessState(currentBodyData: updatedData));
+       }
+       catch(e){
+         emit(CurrentBodyFailedState(currentBodyError: e.toString()));
+       }
       }
     });
   }
